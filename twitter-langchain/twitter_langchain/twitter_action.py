@@ -1,11 +1,4 @@
-"""Tool allows agents to interact with the cdp-sdk library and control an MPC Wallet onchain.
-
-To use this tool, you must first set as environment variables:
-    CDP_API_KEY_NAME
-    CDP_API_KEY_PRIVATE_KEY
-    NETWORK_ID
-
-"""
+"""Tool allows agents to interact with the Twitter API."""
 
 from typing import Any
 
@@ -13,13 +6,13 @@ from langchain_core.callbacks import CallbackManagerForToolRun
 from langchain_core.tools import BaseTool
 from pydantic import BaseModel
 
-from cdp_langchain.utils.cdp_agentkit_wrapper import CdpAgentkitWrapper
+from twitter_langchain.twitter_api_wrapper import TwitterApiWrapper
 
 
-class CdpAction(BaseTool):  # type: ignore[override]
-    """Tool for interacting with the CDP SDK."""
+class TwitterAction(BaseTool):  # type: ignore[override]
+    """Tool for interacting with the Twitter API."""
 
-    cdp_agentkit_wrapper: CdpAgentkitWrapper
+    twitter_api_wrapper: TwitterApiWrapper
     mode: str
     name: str = ""
     description: str = ""
@@ -31,7 +24,7 @@ class CdpAction(BaseTool):  # type: ignore[override]
         run_manager: CallbackManagerForToolRun | None = None,
         **kwargs: Any,
     ) -> str:
-        """Use the CDP SDK to run an operation."""
+        """Use the Twitter (X) API to run an operation."""
         if not instructions or instructions == "{}":
             # Catch other forms of empty input that GPT-4 likes to send.
             instructions = ""
@@ -40,4 +33,4 @@ class CdpAction(BaseTool):  # type: ignore[override]
             parsed_input_args = validated_input_data.model_dump()
         else:
             parsed_input_args = {"instructions": instructions}
-        return self.cdp_agentkit_wrapper.run(self.mode, **parsed_input_args)
+        return self.twitter_api_wrapper.run(self.mode, **parsed_input_args)
